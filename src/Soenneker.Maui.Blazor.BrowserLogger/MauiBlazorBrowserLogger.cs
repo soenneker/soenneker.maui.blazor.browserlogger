@@ -13,7 +13,7 @@ public sealed class MauiBlazorBrowserLogger : IMauiBlazorBrowserLogger
     public MauiBlazorBrowserLogger(IMauiBlazorJsInteropLoggingService jsInteropService, string categoryName)
     {
         _jsInteropService = jsInteropService;
-        _categoryName = categoryName;
+        _categoryName = categoryName ?? string.Empty;
     }
 
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull
@@ -35,10 +35,11 @@ public sealed class MauiBlazorBrowserLogger : IMauiBlazorBrowserLogger
             throw new ArgumentNullException(nameof(formatter));
 
         string method = GetConsoleMethod(logLevel);
-        string formatted = formatter(state, exception);
+        string formatted = formatter(state, exception) ?? string.Empty;
 
         string message = exception is null
-            ? $"[{method}] {_categoryName}: {formatted}"
+            ? string.Create(method.Length + _categoryName.Length + formatted.Length + 5, (method, _categoryName, formatted),
+                static (destination, parts) => destination.TryWrite($"[{parts.method}] {parts._categoryName}: {parts.formatted}", out _))
             : $"[{method}] {_categoryName}: {formatted}{Environment.NewLine}{exception}";
 
         _jsInteropService.QueueLog(method, message);
