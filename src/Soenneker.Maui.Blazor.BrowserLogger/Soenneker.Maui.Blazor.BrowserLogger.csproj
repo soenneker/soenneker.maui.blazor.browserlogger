@@ -51,6 +51,6 @@
         <PackageReference Include="Soenneker.Extensions.CancellationTokens" Version="11.0.45" />
         <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.152" />
         <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.144" />
-        <PackageReference Include="Soenneker.Utils.CancellationScopes" Version="11.0.95" />
+        <PackageReference Include="Soenneker.Utils.CancellationScopes" Version="11.0.96" />
     </ItemGroup>
 </Project>
